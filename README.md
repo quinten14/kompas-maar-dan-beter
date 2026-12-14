@@ -1,4 +1,6 @@
-# Liquor Compass NL
+# Kompas maar dan beter
+
+**Live:** https://quinten14.github.io/kompas-maar-dan-beter/
 
 > **Netherlands version** of Lex Sclavos' Bottlo Compass (original notes below).
 > It points to the nearest liquor store (slijterij / wine shop) in the

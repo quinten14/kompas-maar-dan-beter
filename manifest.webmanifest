@@ -1,7 +1,7 @@
 {
-  "name": "Bottlo Compass",
-  "short_name": "Bottlo",
-  "description": "Points to the nearest open bottle shop.",
+  "name": "Kompas maar dan beter",
+  "short_name": "Kompas",
+  "description": "Points to the nearest liquor store (slijterij) in the Netherlands.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
