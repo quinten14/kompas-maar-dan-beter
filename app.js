@@ -7,25 +7,21 @@ const ON_TARGET_DEG = 12; // main arrow goes green when you're facing the shop
 const UPDATE_MS = 500;    // how often location is requested and distances and the list refresh
 
 // Phones report heading against magnetic north; shop bearings are against true
-// north. The gap (declination) is +12.8° in Sydney but -1.5° in Perth, so look
-// it up: WMM2025 values for 2027 on a 5° grid, lat -45..-10, lon 110..155.
-// Accurate to ~0.4° anywhere in Australia.
+// north. In the Netherlands the gap (declination) runs from about +2.2° in
+// Zeeland to +3.7° on the German border, so look it up: WMM2025 values for
+// 2027 on a 1° grid, lat 50..54, lon 3..8.
 const DECLINATION_GRID = [
-  [-17.8, -11.7, -6.0, -0.7, 4.1, 8.4, 12.3, 15.6, 18.5, 20.9],
-  [-10.7, -6.4, -2.5, 1.1, 4.4, 7.5, 10.3, 12.9, 15.3, 17.3],
-  [-6.1, -3.2, -0.5, 1.9, 4.2, 6.5, 8.8, 10.9, 12.9, 14.6],
-  [-3.1, -1.2, 0.6, 2.2, 3.9, 5.7, 7.5, 9.3, 11.0, 12.6],
-  [-1.2, 0.0, 1.1, 2.2, 3.4, 4.9, 6.4, 7.9, 9.5, 10.9],
-  [0.0, 0.7, 1.3, 2.0, 2.9, 4.1, 5.4, 6.9, 8.3, 9.6],
-  [0.6, 0.9, 1.2, 1.6, 2.3, 3.3, 4.6, 5.9, 7.3, 8.6],
-  [0.8, 0.9, 0.9, 1.1, 1.6, 2.6, 3.8, 5.1, 6.4, 7.7],
+  [2.3, 2.6, 2.8, 3.1, 3.4, 3.6],
+  [2.2, 2.5, 2.8, 3.1, 3.4, 3.7],
+  [2.2, 2.5, 2.8, 3.1, 3.4, 3.7],
+  [2.2, 2.5, 2.8, 3.1, 3.4, 3.7],
+  [2.1, 2.5, 2.8, 3.1, 3.4, 3.8],
 ];
 
-// data/places.json covers this box (Sydney, Central Coast, Newcastle, Hunter);
-// the rest of Australia comes from data/tiles/, and overseas from OpenStreetMap
-// live. Places that sell cigarettes come from data/tobacco/ (all of Australia),
-// only when "Cigarettes" is ticked.
-const REGION = { s: -34.25, w: 150.4, n: -32.5, e: 152.3 };
+// data/places.json covers this box (the European Netherlands, built by
+// scripts/update_nl.py); anywhere else comes from OpenStreetMap live, and so
+// do places that sell cigarettes (only when "Cigarettes" is ticked).
+const REGION = { s: 50.7, w: 3.2, n: 53.7, e: 7.3 };
 const OVERPASS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
@@ -86,7 +82,7 @@ const GROUP_DEG = 9;     // arrows closer together than this share one label
 let wasOnTarget = false;
 let needsTap = false;
 let locationOff = false;
-let decl = 12.8;         // magnetic declination where you are
+let decl = 2.8;          // magnetic declination where you are
 // Places looked up around you: drinks outside REGION, and places that sell
 // cigarettes anywhere. found: {lat, lon, shops, source}; next: when to look
 // again (don't hammer the free API); failed: the last try didn't get through.
@@ -98,7 +94,7 @@ let tm = null;           // telemetry recorder; telemetry.js fills this in
 let pinned = null;       // a shop picked from the list, or null to follow the nearest (not saved:
                          // a pick lasts while you're using the app, see "Back to nearest")
 let imperial = false;    // miles and feet instead of km and m
-const USUAL_KINDS = "spbc";  // bottle shops, pubs, bars, clubs; "t" (cigarettes) is opt-in
+const USUAL_KINDS = "s";     // liquor stores; pubs, bars, clubs (p, b, c) and cigarettes (t) are opt-in
 let kinds = new Set(USUAL_KINDS); // which kinds of place to point at
 try {
   localStorage.removeItem("pinned"); // older versions remembered the pick between visits
@@ -140,8 +136,8 @@ function formatDistance(m) {
 
 function declination(lat, lon) {
   const g = DECLINATION_GRID;
-  const y = Math.min(Math.max((lat + 45) / 5, 0), g.length - 1.001);
-  const x = Math.min(Math.max((lon - 110) / 5, 0), g[0].length - 1.001);
+  const y = Math.min(Math.max(lat - 50, 0), g.length - 1.001);
+  const x = Math.min(Math.max(lon - 3, 0), g[0].length - 1.001);
   const i = Math.floor(y), j = Math.floor(x), fy = y - i, fx = x - j;
   return (g[i][j] * (1 - fx) + g[i][j + 1] * fx) * (1 - fy) + (g[i + 1][j] * (1 - fx) + g[i + 1][j + 1] * fx) * fy;
 }
@@ -218,7 +214,7 @@ function osmKind(t) {
       t.access === "private" || t.access === "no" || /\bcostco\b/i.test(`${t.brand || ""} ${t.name || ""}`))) return null;
   return "t";
 }
-const UNNAMED = { s: "Bottle shop", tobacco: "Tobacconist", convenience: "Convenience store", fuel: "Petrol station" };
+const UNNAMED = { s: "Liquor store", tobacco: "Tobacconist", convenience: "Convenience store", fuel: "Petrol station" };
 
 async function overpassAround(which, { lat, lon }, radius) {
   const near = `(around:${radius},${lat},${lon})`;
@@ -934,7 +930,7 @@ const SENSORS = [
   ]],
   ["Pointing at", [
     ["Place", () => (targets[0] ? targets[0].shop.name : "—")],
-    ["Kind", () => (targets[0] ? { s: "Bottle shop", p: "Pub", b: "Bar", c: "Club", t: "Sells cigarettes" }[targets[0].shop.kind] : "—")],
+    ["Kind", () => (targets[0] ? { s: "Liquor store", p: "Café / pub", b: "Bar", c: "Club", t: "Sells cigarettes" }[targets[0].shop.kind] : "—")],
     ["Coordinates", () => (targets[0] ? `${targets[0].shop.lat.toFixed(5)}, ${targets[0].shop.lon.toFixed(5)}` : "—")],
     ["Distance", () => (targets[0] ? num(targets[0].d, 0, " m") : "—")],
     ["Bearing", () => (targets[0] ? `${bearings[0]}°` : "—")],
@@ -947,7 +943,7 @@ const SENSORS = [
     ["Cigarette places", () => (!kinds.has("t") ? "not ticked" : lookups.smokes.found
       ? `${lookups.smokes.found.shops.length} (${lookups.smokes.found.source})` : lookups.smokes.failed ? "unreachable" : "loading")],
     ["List updated", () => raw.extra.updated || "—"],
-    ["Showing", () => [...kinds].map((k) => ({ s: "bottle shops", p: "pubs", b: "bars", c: "clubs", t: "cigarettes" }[k])).join(", ")],
+    ["Showing", () => [...kinds].map((k) => ({ s: "liquor stores", p: "cafés / pubs", b: "bars", c: "clubs", t: "cigarettes" }[k])).join(", ")],
     ["Units", () => (imperial ? "imperial" : "metric")],
   ]],
   ["Device", [

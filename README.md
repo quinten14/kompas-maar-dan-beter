@@ -1,4 +1,21 @@
-# Bottlo Compass
+# Liquor Compass NL
+
+> **Netherlands version** of Lex Sclavos' Bottlo Compass (original notes below).
+> It points to the nearest liquor store (slijterij / wine shop) in the
+> Netherlands. `scripts/update_nl.py` builds `data/places.json` from
+> OpenStreetMap (`shop=alcohol`, `shop=wine`, plus named cafés, bars and clubs,
+> which are off by default in the filter menu). Compass declination uses WMM2025
+> values for the Netherlands (+2.2° to +3.7°). Outside the Netherlands places
+> are looked up live from OpenStreetMap. Data © OpenStreetMap contributors (ODbL).
+>
+> ```sh
+> python scripts/update_nl.py    # refresh the Dutch list
+> python -m http.server          # then open http://localhost:8000
+> ```
+
+---
+
+# Bottlo Compass (original)
 
 A compass that points to the nearest bottle shops. There's no map: a big
 arrow points to the closest one and five faint arrows point to the next five.

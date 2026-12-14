@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "37 17 * * *" # daily, ~4:37am Sydney time
+    - cron: "37 3 * * *" # daily, ~4:37am Amsterdam time
   workflow_dispatch:
     inputs:
       refresh:
@@ -27,30 +27,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Daily, and on manual runs. The /test/ preview skips it (refresh=false).
-      - name: Refresh bottle shop list
+      # Daily, and on manual runs: liquor stores, cafes, bars and clubs in the
+      # Netherlands from OpenStreetMap (data/places.json + data/shops.json).
+      - name: Refresh Dutch place list
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
         continue-on-error: true # a flaky data source shouldn't stop the deploy
-        timeout-minutes: 10
-        run: |
-          pip install --quiet openpyxl
-          python3 scripts/update_shops.py
-          python3 scripts/update_places.py
-
-      # Bottle shops, pubs, bars and clubs for all of Australia, in 1-degree tiles.
-      - name: Refresh Australia-wide tiles
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
-        continue-on-error: true
-        timeout-minutes: 25
-        run: python3 scripts/update_tiles.py
-
-      # Places that sell cigarettes (tobacconists, convenience stores, petrol
-      # stations), all of Australia; the app only loads them if "Cigarettes" is ticked.
-      - name: Refresh cigarette places
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
-        continue-on-error: true
-        timeout-minutes: 25
-        run: python3 scripts/update_tobacco.py
+        timeout-minutes: 15
+        run: python3 scripts/update_nl.py
 
       # Only commits when the shop list actually changed. It's authored as the
       # repo owner (GitHub no-reply address) so the refresh counts on your
