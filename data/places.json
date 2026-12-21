@@ -1,4 +1,4 @@
-{"updated":"2026-12-20",
+{"updated":"2026-12-21",
 "credits":["© OpenStreetMap contributors (ODbL)"],
 "places":[
   [50.75103, 5.91728, "Hoeve de Eik", "p"],
@@ -395,7 +395,7 @@
   [51.35227, 5.46239, "Gall & Gall", "s"],
   [51.35263, 5.38675, "Sjimmie's", "p"],
   [51.35264, 5.38627, "Vandeijck", "b"],
-  [51.3548, 6.12586, "Cafe De Elze", "p"],
+  [51.3548, 6.12586, "Eetcafe De Elze", "p"],
   [51.35592, 5.43178, "Mitra", "s"],
   [51.35639, 5.56261, "Brasserie Gezellig", "p"],
   [51.35704, 5.9927, "Café De Poorter", "p"],
@@ -2104,6 +2104,7 @@
   [51.92258, 4.49309, "Karreman Biermeesters", "s"],
   [51.92264, 4.49548, "Henri Bloem Rotterdam", "s"],
   [51.92267, 4.48197, "Haagse Bluf", "b"],
+  [51.92274, 4.49945, "Café Klink", "p"],
   [51.92275, 4.49797, "Plein Oost", "p"],
   [51.92281, 4.48107, "BrewDog Rotterdam", "p"],
   [51.92285, 4.49854, "Locus International", "b"],
