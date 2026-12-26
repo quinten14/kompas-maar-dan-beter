@@ -1,4 +1,4 @@
-{"updated":"2026-12-25",
+{"updated":"2026-12-26",
 "credits":["© OpenStreetMap contributors (ODbL)"],
 "places":[
   [50.75103, 5.91728, "Hoeve de Eik", "p"],
@@ -508,6 +508,7 @@
   [51.42516, 5.41482, "Zilster Pub", "p"],
   [51.42533, 5.41478, "Manhattan", "p"],
   [51.42554, 4.78226, "De Castelhoeve", "p"],
+  [51.42563, 4.32138, "'t Pleintje", "p"],
   [51.42565, 5.49063, "Cheers", "b"],
   [51.42574, 5.41499, "Wheely Bar", "b"],
   [51.42634, 4.32056, "Gall & Gall", "s"],
