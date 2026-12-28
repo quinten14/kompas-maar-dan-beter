@@ -1,4 +1,4 @@
-{"updated":"2026-12-27",
+{"updated":"2026-12-28",
 "credits":["© OpenStreetMap contributors (ODbL)"],
 "places":[
   [50.75103, 5.91728, "Hoeve de Eik", "p"],
@@ -195,7 +195,6 @@
   [50.97571, 5.862, "Café Keulen", "p"],
   [50.98337, 5.81647, "'t Volkshoes", "p"],
   [50.98486, 5.81416, "Café De Paesjsjtal", "p"],
-  [50.99728, 5.86705, "Gall & Gall", "s"],
   [50.99796, 5.87141, "Café de Hollande", "p"],
   [50.99801, 5.87145, "Sahaya Lounge", "p"],
   [50.99818, 5.87112, "Café Bloem", "b"],
@@ -1590,6 +1589,7 @@
   [51.82884, 4.97584, "Japie", "b"],
   [51.82893, 4.83404, "Cafe 't Kraaienest", "p"],
   [51.829, 4.97611, "De Knijp", "p"],
+  [51.82927, 4.97503, "Café De Stoep", "p"],
   [51.82944, 4.97507, "Swingcafé Flashback", "b"],
   [51.82952, 4.97508, "Dubbel & Dwars", "b"],
   [51.82956, 4.97625, "Timber", "b"],
