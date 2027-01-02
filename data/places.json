@@ -1,4 +1,4 @@
-{"updated":"2027-01-01",
+{"updated":"2027-01-02",
 "credits":["© OpenStreetMap contributors (ODbL)"],
 "places":[
   [50.75103, 5.91728, "Hoeve de Eik", "p"],
@@ -1885,6 +1885,7 @@
   [51.90719, 4.40205, "Gall & Gall", "s"],
   [51.90731, 4.44882, "'t Pakhuys", "p"],
   [51.90793, 4.09703, "Bistro de Landbouw", "b"],
+  [51.908, 4.43346, "export", "c"],
   [51.90813, 4.44885, "Wijnkoperij Domaine", "s"],
   [51.9083, 4.44671, "Poppetje", "b"],
   [51.90853, 4.3437, "D'oude Stoep", "p"],
@@ -5258,7 +5259,7 @@
   [52.54603, 4.65948, "Wijnhandel-Slijterij Nolet", "s"],
   [52.5461, 4.66221, "Café De Balustrade", "p"],
   [52.54622, 4.66224, "Speciaalbiercafé Vlaar", "p"],
-  [52.5464, 4.66153, "Tapperij de Stiefel", "p"],
+  [52.54643, 4.66154, "Tapperij de Stiefel", "p"],
   [52.54722, 4.66468, "ClubMariz", "b"],
   [52.54734, 4.66664, "Café My Way", "p"],
   [52.54872, 4.91268, "Café de Oude Munt", "p"],
